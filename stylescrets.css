@@ -1,0 +1,283 @@
+/* ----------------------------------------------------
+           MODO VIRUS — GLITCH + DISTORSIÓN
+---------------------------------------------------- */
+
+body {
+    margin: 0;
+    font-family: monospace;
+    background: #000;
+    color: #fff;
+    overflow: hidden;
+}
+
+/* Scanlines agresivas */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,0,0,0.05) 0px,
+        rgba(255,0,0,0.05) 1px,
+        transparent 2px
+    );
+    z-index: 20;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    animation: scan 0.09s infinite linear;
+}
+
+@keyframes scan {
+    from { opacity: 0.15; }
+    to { opacity: 0.30; }
+}
+
+/* Ruido digital tipo TV dañada */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url("https://i.imgur.com/oYzYd1M.png");
+    opacity: 0.12;
+    mix-blend-mode: difference;
+    pointer-events: none;
+    animation: noise 0.2s infinite;
+}
+
+@keyframes noise {
+    0% { transform: translate(0,0); }
+    25% { transform: translate(-5px,3px); }
+    50% { transform: translate(3px,-4px); }
+    75% { transform: translate(-2px,1px); }
+    100% { transform: translate(0,0); }
+}
+
+/* ----------------------------------------------------
+                    HEADER
+---------------------------------------------------- */
+
+header {
+    text-align: center;
+    padding-top: 30px;
+    animation: glitchText 2s infinite;
+}
+
+h1 {
+    font-size: 40px;
+    color: #ff0000;
+    text-shadow: 
+        0 0 15px red,
+        0 0 30px #ff2222;
+    animation: flicker 0.12s infinite alternate;
+}
+
+header p {
+    color: #bbb;
+    letter-spacing: 4px;
+    font-size: 14px;
+}
+
+/* Texto parpadeando como moribundo */
+@keyframes flicker {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+/* ----------------------------------------------------
+                CARPETAS / DOCUMENTOS
+---------------------------------------------------- */
+
+.documents {
+    width: 90%;
+    max-width: 700px;
+    margin: 40px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.doc-card {
+    display: block;
+    padding: 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: white;
+
+    background: #0a0000;
+    border: 2px solid #330000;
+
+    box-shadow:
+        0 0 25px #ff000033,
+        inset 0 0 30px #200000;
+
+    transition: 0.15s ease;
+    position: relative;
+
+    animation: slightShake 3s infinite ease-in-out;
+}
+
+/* Sacudida leve constante */
+@keyframes slightShake {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(2px); }
+}
+
+/* Hover modo explosión */
+.doc-card:hover {
+    transform: scale(1.03) rotate(0.5deg);
+    border-color: red;
+    box-shadow:
+        0 0 30px red,
+        0 0 70px #ff0000aa,
+        inset 0 0 40px #300000;
+
+    animation: glitch 0.15s infinite;
+}
+
+/* Efecto glitch */
+@keyframes glitch {
+    0% { transform: translate(0,0); }
+    20% { transform: translate(-3px,2px); }
+    40% { transform: translate(3px,-2px); }
+    60% { transform: translate(-2px,3px); }
+    80% { transform: translate(2px,-1px); }
+    100% { transform: translate(0,0); }
+}
+
+.doc-card h2 {
+    margin: 0 0 5px 0;
+    color: #ff4d4d;
+    text-shadow: 0 0 10px #ff0000aa;
+    font-size: 20px;
+}
+
+.doc-card p {
+    margin: 0;
+    font-size: 14px;
+    color: #ccc;
+}
+
+/* ----------------------------------------------------
+                   MORE VIRUS SHIT
+---------------------------------------------------- */
+
+.cursor-error {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    color: red;
+    font-size: 13px;
+    opacity: 0.6;
+    animation: errorSpam 0.2s infinite;
+}
+
+@keyframes errorSpam {
+    0% { content: "ERROR_98"; opacity: 1; }
+    50% { content: "WARNING#X1"; opacity: 0.3; }
+    100% { content: "SYSTEM_FAIL"; opacity: 1; }
+}
+
+/* ----------------------------------------------------
+                   RESPONSIVE
+---------------------------------------------------- */
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 30px;
+    }
+
+    .doc-card {
+        padding: 15px;
+    }
+}
+
+/* ------------------------------
+   OVERLAY DE SEGURIDAD
+-------------------------------*/
+
+.security-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.security-box {
+    background: #0a0000;
+    padding: 30px;
+    border: 2px solid red;
+    border-radius: 10px;
+    text-align: center;
+    width: 90%;
+    max-width: 350px;
+
+    box-shadow:
+        0 0 25px red,
+        inset 0 0 20px #300000;
+}
+
+.security-box h2 {
+    color: red;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px red;
+}
+
+.security-box p {
+    color: #ccc;
+    margin-bottom: 15px;
+}
+
+.security-box input {
+    width: 80%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 2px solid #550000;
+    background: #000;
+    color: white;
+    outline: none;
+
+    box-shadow: inset 0 0 10px #330000;
+}
+
+.security-box input::placeholder {
+    color: #999;
+}
+
+.security-box button {
+    width: 80%;
+    padding: 12px;
+    background: linear-gradient(#ff0000, #8a0000);
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: bold;
+
+    box-shadow:
+        0 0 20px red,
+        0 0 40px #700000;
+}
+
+.security-box button:hover {
+    background: #ff1a1a;
+}
+
+.error-msg {
+    margin-top: 10px;
+    color: #ff4444;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+
+

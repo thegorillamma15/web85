@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Login</title>
+    <link rel="stylesheet" href="loginstyle.css">
+</head>
+
+<body>
+
+    <!-- Fondo halloween -->
+    <div class="fog"></div>
+    <div class="fog2"></div>
+
+    <div class="container">
+
+        <h1>LOGIN</h1>
+
+        <!-- AÑADÍ LOS ID PARA USARLOS EN JS -->
+        <input type="text" id="user" placeholder="Username">
+        <input type="password" id="pass" placeholder="Password">
+
+        <button id="loginBtn">Login</button>
+
+        <p class="creator">creator <span>@gorilla</span></p>
+
+        <!-- MENSAJE DE ERROR -->
+        <p id="error" style="color: red; margin-top: 10px;"></p>
+    </div>
+
+
+    <!-- LOGIN FUNCTIONALITY -->
+    <script>
+        const btn = document.getElementById("loginBtn");
+        const user = document.getElementById("user");
+        const pass = document.getElementById("pass");
+        const error = document.getElementById("error");
+
+        btn.addEventListener("click", () => {
+
+            if (user.value === "thereals" && pass.value === "2021") {
+                // Redirección al inicio secreto
+                window.location.href = "inicio.html"; 
+            } else {
+                error.textContent = "Invalid username or password";
+            }
+
+        });
+    </script>
+
+</body>
+</html>
